@@ -3,21 +3,135 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Earth-toned palette - warmer, more playful */
+  --color-earth: #5c4d3c;
+  --color-cream: #fef9f3;
+  --color-cream-dark: #f5ede2;
+  --color-cream-warm: #fdf4e8;
+  --color-terracotta: #d4856a;
+  --color-terracotta-light: #f0c4b0;
+  --color-terracotta-pale: #fbe8e0;
+  --color-peach: #ffecd6;
+  --color-forest: #3d5c45;
+  --color-forest-light: #5a7d5f;
+  --color-forest-pale: #e8f0e9;
+  --color-charcoal: #2d2a26;
+  --color-charcoal-muted: #4a4540;
+
+  /* Semantic */
+  --background: var(--color-cream);
+  --foreground: var(--color-charcoal);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Typography */
+  --font-heading: var(--font-lora), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Grain overlay for organic texture */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Playful warm blob shapes */
+.bg-blobs {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-blobs::before,
+.bg-blobs::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-blobs::before {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, var(--color-terracotta-light) 0%, var(--color-peach) 100%);
+  top: -120px;
+  right: -80px;
+  animation: float-blob 20s ease-in-out infinite;
+}
+
+.bg-blobs::after {
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, var(--color-forest-pale) 0%, var(--color-terracotta-pale) 100%);
+  bottom: -100px;
+  left: -60px;
+  animation: float-blob 18s ease-in-out infinite reverse;
+}
+
+@keyframes float-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -20px) scale(1.05); }
+  66% { transform: translate(-15px, 15px) scale(0.98); }
+}
+
+/* Alternating section backgrounds */
+.bg-section-warm {
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-warm) 50%, var(--color-cream) 100%);
+}
+
+.bg-section-cream {
+  background: var(--color-cream);
+}
+
+.bg-section-peach {
+  background: linear-gradient(180deg, var(--color-terracotta-pale) 0%, var(--color-cream) 100%);
+}
+
+.bg-section-mint {
+  background: linear-gradient(180deg, var(--color-forest-pale) 0%, var(--color-cream) 100%);
+}
+
+/* Subtle dot pattern for playfulness */
+.bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, var(--color-terracotta-light) 0.5px, transparent 0);
+  background-size: 24px 24px;
+  background-color: transparent;
+  opacity: 0.5;
 }
 
 @layer utilities {
